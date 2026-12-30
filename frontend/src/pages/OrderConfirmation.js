@@ -9,20 +9,19 @@ function OrderConfirmation() {
   const [error, setError] = useState(null);
 
   useEffect(() => {
+    const loadOrder = async () => {
+      try {
+        const response = await orderApi.getById(id);
+        setOrder(response.data);
+      } catch (err) {
+        setError('Order not found');
+        console.error(err);
+      } finally {
+        setLoading(false);
+      }
+    };
     loadOrder();
   }, [id]);
-
-  const loadOrder = async () => {
-    try {
-      const response = await orderApi.getById(id);
-      setOrder(response.data);
-    } catch (err) {
-      setError('Order not found');
-      console.error(err);
-    } finally {
-      setLoading(false);
-    }
-  };
 
   if (loading) return <div className="loading">Loading order...</div>;
   if (error) return <div className="error">{error}</div>;

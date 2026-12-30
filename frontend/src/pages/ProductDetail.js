@@ -14,20 +14,19 @@ function ProductDetail() {
   const { showToast } = useToast();
 
   useEffect(() => {
+    const loadProduct = async () => {
+      try {
+        const response = await productApi.getById(id);
+        setProduct(response.data);
+      } catch (err) {
+        setError('Product not found');
+        console.error(err);
+      } finally {
+        setLoading(false);
+      }
+    };
     loadProduct();
   }, [id]);
-
-  const loadProduct = async () => {
-    try {
-      const response = await productApi.getById(id);
-      setProduct(response.data);
-    } catch (err) {
-      setError('Product not found');
-      console.error(err);
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const handleAddToCart = () => {
     if (product) {

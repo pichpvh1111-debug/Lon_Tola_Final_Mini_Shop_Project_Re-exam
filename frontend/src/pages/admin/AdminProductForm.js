@@ -22,29 +22,28 @@ function AdminProductForm() {
   const [loading, setLoading] = useState(isEditing);
 
   useEffect(() => {
+    const loadProduct = async () => {
+      try {
+        const response = await productApi.getById(id);
+        setFormData({
+          name: response.data.name || '',
+          description: response.data.description || '',
+          price: response.data.price || '',
+          stock: response.data.stock || '',
+          image_url: response.data.image_url || '',
+          status: response.data.status || 'ACTIVE'
+        });
+      } catch (err) {
+        showToast('Failed to load product', 'error');
+        navigate('/admin');
+      } finally {
+        setLoading(false);
+      }
+    };
     if (isEditing) {
       loadProduct();
     }
-  }, [id]);
-
-  const loadProduct = async () => {
-    try {
-      const response = await productApi.getById(id);
-      setFormData({
-        name: response.data.name || '',
-        description: response.data.description || '',
-        price: response.data.price || '',
-        stock: response.data.stock || '',
-        image_url: response.data.image_url || '',
-        status: response.data.status || 'ACTIVE'
-      });
-    } catch (err) {
-      showToast('Failed to load product', 'error');
-      navigate('/admin');
-    } finally {
-      setLoading(false);
-    }
-  };
+  }, [id, isEditing, navigate, showToast]);
 
   const validateForm = () => {
     const newErrors = {};
