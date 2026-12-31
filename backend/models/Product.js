@@ -2,7 +2,7 @@ const pool = require('../config/db');
 
 class Product {
   static async findAll() {
-    const [rows] = await pool.query('SELECT * FROM products WHERE status = "ACTIVE" ORDER BY created_at DESC');
+    const [rows] = await pool.query('SELECT * FROM products WHERE status = ? ORDER BY created_at DESC', ['ACTIVE']);
     return rows;
   }
 
